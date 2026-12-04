@@ -38,6 +38,11 @@ jobs:
           echo "android.useAndroidX=true" >> source/tomato-live/gradle.properties
           echo "android.enableJetifier=true" >> source/tomato-live/gradle.properties
 
+      - name: Update Kotlin version
+        run: |
+          find source/tomato-live -type f \( -name '*.gradle' -o -name '*.gradle.kts' -o -name '*.toml' \) -exec sed -i 's/1\.9\.0/2.1.0/g' {} +
+          echo "Kotlin version references updated."
+
       - name: Build APK
         run: gradle -p source/tomato-live assembleDebug
 
