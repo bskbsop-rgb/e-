@@ -33,6 +33,11 @@ jobs:
         with:
           gradle-version: 8.7
 
+      - name: Enable AndroidX
+        run: |
+          echo "android.useAndroidX=true" >> source/tomato-live/gradle.properties
+          echo "android.enableJetifier=true" >> source/tomato-live/gradle.properties
+
       - name: Build APK
         run: gradle -p source/tomato-live assembleDebug
 
